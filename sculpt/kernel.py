@@ -32,6 +32,8 @@ class StrikeResult:
     affected: np.ndarray
     displacement_norm: float
     point: np.ndarray | None = None
+    normal: np.ndarray | None = None
+    pre_strike_normals: np.ndarray | None = None
 
 
 class SculptKernel:
@@ -102,10 +104,12 @@ class SculptKernel:
     # Brush stamps
     # ------------------------------------------------------------------ #
     def strike(self, origin: np.ndarray, direction: np.ndarray,
-               pressure: float = 1.0) -> StrikeResult:
+               pressure: float = 1.0, t: float | None = None) -> StrikeResult:
         """Apply one stamp. Must be wrapped in begin/end_stroke when recording."""
         self.params.validate()
         pressure = float(np.clip(pressure, 0.0, 1.0))
+        if t is None:
+            t = 0.0 if self._active is None else float(len(self._active.strikes))
         hit = self.mesh.ray_cast(origin, direction)
         if not hit.hit:
             return StrikeResult(False, np.empty(0, dtype=np.int64), 0.0)
@@ -133,8 +137,11 @@ class SculptKernel:
                 direction=np.asarray(direction, dtype=np.float64).tolist(),
                 pressure=pressure,
                 affected_vertices=[int(v) for v in cand],
-                displacement_norm=disp_norm))
-        return StrikeResult(True, cand, disp_norm, point=hit.point.copy())
+                displacement_norm=disp_norm,
+                t=float(t), radius=float(p.radius)))
+        return StrikeResult(True, cand, disp_norm, point=hit.point.copy(),
+                            normal=hit.normal.copy(),
+                            pre_strike_normals=normals.copy())
 
     def _pull_push_delta(self, cand, weights, normals, pressure):
         p = self.params
@@ -190,7 +197,7 @@ class SculptKernel:
             self.params = BrushParams(**record.params.to_dict())
             self.begin_stroke()
             for s in record.strikes:
-                result = self.strike(s.origin, s.direction, s.pressure)
+                result = self.strike(s.origin, s.direction, s.pressure, t=s.t)
                 if verify:
                     got = set(int(v) for v in result.affected)
                     want = set(s.affected_vertices)

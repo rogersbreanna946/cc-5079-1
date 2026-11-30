@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "pack": "sculpt-stroke-pack",
+  "purposes": [
+    "edge_dress",
+    "incise",
+    "raise"
+  ],
+  "labeling_policy": {
+    "default": "geodesic",
+    "compared_scheme": "shell (independent per-layer point labels)",
+    "decision": "geodesic truth selected: shell labels agree on single-layer pieces but cannot express the welded hinge path, which the geodesic domain captures"
+  },
+  "assets": [
+    {
+      "asset_id": "hinge_through_carve",
+      "purpose": "incise",
+      "mesh_file": "hinge_through_carve.ply",
+      "stroke_file": "hinge_through_carve-strokes.json",
+      "params": {
+        "kind": "pull_push",
+        "radius": 0.32,
+        "strength": 0.1,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": 1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "hinge_practice_piece",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "pair": "hinged",
+        "thickness": 0.06,
+        "layer_gap": 0.1
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "hinge_through_carve-base-vertices.npy",
+      "sculpted_vertices_file": "hinge_through_carve-sculpted-vertices.npy",
+      "reference_sets_file": "hinge_through_carve-reference-sets.json",
+      "render_file": "hinge_through_carve.png",
+      "evidence": {
+        "strikes": 36,
+        "moved_vertex_count": 194,
+        "max_displacement": 0.2135812708333784,
+        "mean_displacement_moved": 0.04997318288674639,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.1504027733834742,
+        "pressure_max": 0.949597226616526,
+        "shell_scheme_comparison": {
+          "geodesic_label_count": 126,
+          "shell_upper_label_count": 896,
+          "shell_lower_label_count": 896,
+          "lower_layer_never_labeled": false,
+          "geodesic_minus_shell_upper": 60,
+          "shell_upper_minus_geodesic": 830
+        }
+      }
+    },
+    {
+      "asset_id": "contact_shell_touch",
+      "purpose": "raise",
+      "mesh_file": "contact_shell_touch.ply",
+      "stroke_file": "contact_shell_touch-strokes.json",
+      "params": {
+        "kind": "pull_push",
+        "radius": 0.28,
+        "strength": 0.09,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": 1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "hinge_practice_piece",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "pair": "contact",
+        "thickness": 0.06,
+        "layer_gap": 0.1
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "contact_shell_touch-base-vertices.npy",
+      "sculpted_vertices_file": "contact_shell_touch-sculpted-vertices.npy",
+      "reference_sets_file": "contact_shell_touch-reference-sets.json",
+      "render_file": "contact_shell_touch.png",
+      "evidence": {
+        "strikes": 9,
+        "moved_vertex_count": 76,
+        "max_displacement": 0.08549999999999999,
+        "mean_displacement_moved": 0.018969570876596134,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.3000024223245618,
+        "pressure_max": 0.95,
+        "shell_scheme_comparison": {
+          "geodesic_label_count": 43,
+          "shell_upper_label_count": 896,
+          "shell_lower_label_count": 896,
+          "lower_layer_never_labeled": false,
+          "geodesic_minus_shell_upper": 0,
+          "shell_upper_minus_geodesic": 853
+        }
+      }
+    },
+    {
+      "asset_id": "contact_same_face_detour",
+      "purpose": "edge_dress",
+      "mesh_file": "contact_same_face_detour.ply",
+      "stroke_file": "contact_same_face_detour-strokes.json",
+      "params": {
+        "kind": "pull_push",
+        "radius": 0.28,
+        "strength": 0.09,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": -1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "hinge_practice_piece",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "pair": "contact",
+        "thickness": 0.06,
+        "layer_gap": 0.1
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "contact_same_face_detour-base-vertices.npy",
+      "sculpted_vertices_file": "contact_same_face_detour-sculpted-vertices.npy",
+      "reference_sets_file": "contact_same_face_detour-reference-sets.json",
+      "render_file": "contact_same_face_detour.png",
+      "evidence": {
+        "strikes": 9,
+        "moved_vertex_count": 75,
+        "max_displacement": 0.08732522677125165,
+        "mean_displacement_moved": 0.025942694731726307,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.25,
+        "pressure_max": 0.95,
+        "shell_scheme_comparison": {
+          "geodesic_label_count": 42,
+          "shell_upper_label_count": 896,
+          "shell_lower_label_count": 896,
+          "lower_layer_never_labeled": false,
+          "geodesic_minus_shell_upper": 0,
+          "shell_upper_minus_geodesic": 854
+        }
+      }
+    },
+    {
+      "asset_id": "crease_incise_line",
+      "purpose": "incise",
+      "mesh_file": "crease_incise_line.ply",
+      "stroke_file": "crease_incise_line-strokes.json",
+      "params": {
+        "kind": "pull_push",
+        "radius": 0.26,
+        "strength": 0.08,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": -1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "sharp_crease_sheet",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "crease_angle_deg": 70.0
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "crease_incise_line-base-vertices.npy",
+      "sculpted_vertices_file": "crease_incise_line-sculpted-vertices.npy",
+      "reference_sets_file": "crease_incise_line-reference-sets.json",
+      "render_file": "crease_incise_line.png",
+      "evidence": {
+        "strikes": 11,
+        "moved_vertex_count": 59,
+        "max_displacement": 0.07698549861618742,
+        "mean_displacement_moved": 0.015934683240088073,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.3000024223245618,
+        "pressure_max": 0.95,
+        "shell_scheme_comparison": null
+      }
+    },
+    {
+      "asset_id": "crease_raise_ridge",
+      "purpose": "raise",
+      "mesh_file": "crease_raise_ridge.ply",
+      "stroke_file": "crease_raise_ridge-strokes.json",
+      "params": {
+        "kind": "pull_push",
+        "radius": 0.34,
+        "strength": 0.1,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": 1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "sharp_crease_sheet",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "crease_angle_deg": 70.0
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "crease_raise_ridge-base-vertices.npy",
+      "sculpted_vertices_file": "crease_raise_ridge-sculpted-vertices.npy",
+      "reference_sets_file": "crease_raise_ridge-reference-sets.json",
+      "render_file": "crease_raise_ridge.png",
+      "evidence": {
+        "strikes": 11,
+        "moved_vertex_count": 58,
+        "max_displacement": 0.12014620567538203,
+        "mean_displacement_moved": 0.035468838000246285,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.16957739348193857,
+        "pressure_max": 0.9304226065180614,
+        "shell_scheme_comparison": null
+      }
+    },
+    {
+      "asset_id": "crease_edge_dress",
+      "purpose": "edge_dress",
+      "mesh_file": "crease_edge_dress.ply",
+      "stroke_file": "crease_edge_dress-strokes.json",
+      "params": {
+        "kind": "smooth",
+        "radius": 0.4,
+        "strength": 0.5,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": 1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "sharp_crease_sheet",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "crease_angle_deg": 70.0
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "crease_edge_dress-base-vertices.npy",
+      "sculpted_vertices_file": "crease_edge_dress-sculpted-vertices.npy",
+      "reference_sets_file": "crease_edge_dress-reference-sets.json",
+      "render_file": "crease_edge_dress.png",
+      "evidence": {
+        "strikes": 11,
+        "moved_vertex_count": 39,
+        "max_displacement": 0.009715140349482867,
+        "mean_displacement_moved": 0.0029509667002791573,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.25,
+        "pressure_max": 0.95,
+        "shell_scheme_comparison": null
+      }
+    },
+    {
+      "asset_id": "sphere_pullpush_track",
+      "purpose": "raise",
+      "mesh_file": "sphere_pullpush_track.ply",
+      "stroke_file": "sphere_pullpush_track-strokes.json",
+      "params": {
+        "kind": "pull_push",
+        "radius": 0.35,
+        "strength": 0.18,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": 1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "uv_sphere",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "radius": 1.0,
+        "n_lat": 24,
+        "n_lon": 32
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "sphere_pullpush_track-base-vertices.npy",
+      "sculpted_vertices_file": "sphere_pullpush_track-sculpted-vertices.npy",
+      "reference_sets_file": "sphere_pullpush_track-reference-sets.json",
+      "render_file": "sphere_pullpush_track.png",
+      "evidence": {
+        "strikes": 10,
+        "moved_vertex_count": 93,
+        "max_displacement": 0.26262599074943116,
+        "mean_displacement_moved": 0.0961680800809445,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.15607689879511677,
+        "pressure_max": 0.9439231012048832,
+        "shell_scheme_comparison": null
+      }
+    },
+    {
+      "asset_id": "sphere_smooth_track",
+      "purpose": "edge_dress",
+      "mesh_file": "sphere_smooth_track.ply",
+      "stroke_file": "sphere_smooth_track-strokes.json",
+      "params": {
+        "kind": "smooth",
+        "radius": 0.35,
+        "strength": 0.18,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": 1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "uv_sphere",
+        "module": "sculpt.test_meshes",
+        "source_kind": "topology_preserved",
+        "has_topology": true,
+        "radius": 1.0,
+        "n_lat": 24,
+        "n_lon": 32
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "sphere_smooth_track-base-vertices.npy",
+      "sculpted_vertices_file": "sphere_smooth_track-sculpted-vertices.npy",
+      "reference_sets_file": "sphere_smooth_track-reference-sets.json",
+      "render_file": "sphere_smooth_track.png",
+      "evidence": {
+        "strikes": 10,
+        "moved_vertex_count": 95,
+        "max_displacement": 0.0033880742922584605,
+        "mean_displacement_moved": 0.0011461537498662626,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.25,
+        "pressure_max": 0.95,
+        "shell_scheme_comparison": null
+      }
+    },
+    {
+      "asset_id": "topo_geodesic_domain",
+      "purpose": "incise",
+      "mesh_file": "topo_geodesic_domain.ply",
+      "stroke_file": "topo_geodesic_domain-strokes.json",
+      "params": {
+        "kind": "pull_push",
+        "radius": 0.3,
+        "strength": 0.09,
+        "falloff": "smoothstep",
+        "neighborhood": "geodesic",
+        "direction_sign": 1.0,
+        "backface_angle_deg": 90.0
+      },
+      "source": {
+        "builder": "topology_preserved_source",
+        "module": "sculpt.test_meshes",
+        "crease_y": 1.5,
+        "crease_rise": 1.0503113073145647,
+        "crease_vertex_rows": [
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359
+        ],
+        "source_kind": "topology_preserved",
+        "has_topology": true
+      },
+      "labeling": "geodesic",
+      "release_status": "released",
+      "base_vertices_file": "topo_geodesic_domain-base-vertices.npy",
+      "sculpted_vertices_file": "topo_geodesic_domain-sculpted-vertices.npy",
+      "reference_sets_file": "topo_geodesic_domain-reference-sets.json",
+      "render_file": "topo_geodesic_domain.png",
+      "evidence": {
+        "strikes": 15,
+        "moved_vertex_count": 65,
+        "max_displacement": 0.13823744258625495,
+        "mean_displacement_moved": 0.027048268715772,
+        "replay_max_abs_error": 0.0,
+        "pressure_min": 0.3000024223245618,
+        "pressure_max": 0.95,
+        "shell_scheme_comparison": null
+      }
+    },
+    {
+      "asset_id": "scan_unclaimed",
+      "purpose": "incise",
+      "mesh_file": null,
+      "stroke_file": null,
+      "params": null,
+      "source": {
+        "builder": "scan_points_source",
+        "module": "sculpt.test_meshes",
+        "crease_y": 1.5,
+        "crease_rise": 1.0503113073145647,
+        "crease_vertex_rows": [
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359
+        ],
+        "source_kind": "scan_points",
+        "has_topology": false,
+        "point_count": 752,
+        "seed": 7,
+        "claimed_connections": []
+      },
+      "labeling": "withheld",
+      "release_status": "unclaimed",
+      "base_vertices_file": "scan-points.npy",
+      "sculpted_vertices_file": null,
+      "reference_sets_file": null,
+      "render_file": null,
+      "evidence": {
+        "reason": "no edge graph: geodesic truth and release criteria withheld until connection claim"
+      }
+    }
+  ]
+}

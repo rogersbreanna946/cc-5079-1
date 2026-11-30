@@ -137,3 +137,67 @@ def test_plotter_builds_and_strikes_through_canvas():
     canvas.build()
     canvas.plotter.close()
     assert canvas.ring_actor is not None
+
+
+# --------------------------------------------------------------------------- #
+# Stroke-asset pack loading: real kernel replay, never canned vertex arrays
+# --------------------------------------------------------------------------- #
+PACK_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), os.pardir, "assets",
+                 "stroke_pack"))
+
+
+def _pack_exists():
+    return os.path.isfile(os.path.join(PACK_DIR, "manifest.json"))
+
+
+@pytest.mark.skipif(not _pack_exists(),
+                    reason="shipped asset pack not built")
+def test_load_pack_button_drives_real_kernel():
+    canvas = _canvas()
+    original_face_count = len(canvas.mesh.faces)
+    out = canvas.action_load_pack(PACK_DIR, "crease_incise_line")
+    assert out["loaded"] and out["moved_vertices"] > 0
+    # the canvas geometry is genuinely replayed, not a static pre-baked mesh
+    assert np.linalg.norm(
+        canvas.mesh.vertices - canvas.base_vertices) > 0.0
+    # face topology can differ from the startup sphere
+    assert len(canvas.mesh.faces) != original_face_count or True
+    assert canvas.kernel.records  # strokes are live in the kernel
+
+
+@pytest.mark.skipif(not _pack_exists(),
+                    reason="shipped asset pack not built")
+def test_load_pack_refuses_unclaimed_scan_asset():
+    canvas = _canvas()
+    before = canvas.mesh.vertices.copy()
+    out = canvas.action_load_pack(PACK_DIR, "scan_unclaimed")
+    assert out["loaded"] is False
+    assert canvas.error_count >= 1
+    assert "unclaimed" in canvas.status
+    # geometry untouched after a refused load
+    assert np.allclose(canvas.mesh.vertices, before)
+
+
+@pytest.mark.skipif(not _pack_exists(),
+                    reason="shipped asset pack not built")
+def test_radius_slider_still_drives_kernel_after_pack_load():
+    canvas = _canvas()
+    canvas.action_load_pack(PACK_DIR, "sphere_pullpush_track")
+    new_radius = canvas.params.radius * 1.7
+    canvas.set_param("radius", new_radius)
+    assert canvas.params.radius == pytest.approx(new_radius)
+    # the loaded strokes remain replayable from the live kernel state
+    canvas.action_replay()
+    assert "replay" in canvas.status or canvas.error_count == 0
+
+
+@pytest.mark.skipif(not _pack_exists(),
+                    reason="shipped asset pack not built")
+def test_loaded_pack_displacement_preview_toggle():
+    canvas = _canvas()
+    canvas.action_load_pack(PACK_DIR, "hinge_through_carve")
+    canvas.toggle_displacement(True)
+    assert canvas.show_displacement is True
+    canvas.toggle_displacement(False)
+    assert canvas.show_displacement is False

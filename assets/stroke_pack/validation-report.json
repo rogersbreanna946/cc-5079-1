@@ -1,0 +1,389 @@
+{
+  "pack": "/workspace/assets/stroke_pack",
+  "schema_version": 1,
+  "assets": {
+    "hinge_through_carve": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.2135812708333784,
+        "declared_max_displacement": 0.2135812708333784,
+        "strength_envelope": 3.6,
+        "moved_vertex_count": 194,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 194,
+        "reference_count": 194,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "lower_layer_vertices_moved": [
+          1477,
+          1483,
+          1489,
+          1490,
+          1491,
+          1496,
+          1506,
+          1507,
+          1508,
+          1509,
+          1510,
+          1511,
+          1512,
+          1513,
+          1514,
+          1515,
+          1516,
+          1517,
+          1518,
+          1519,
+          1520,
+          1521,
+          1522,
+          1523,
+          1524,
+          1525,
+          1526,
+          1527,
+          1528,
+          1529,
+          1537,
+          1538,
+          1539,
+          1540,
+          1541,
+          1542,
+          1543,
+          1544,
+          1545,
+          1546,
+          1547,
+          1548,
+          1549,
+          1550,
+          1551,
+          1552,
+          1553,
+          1554,
+          1555,
+          1556,
+          1557,
+          1558,
+          1559,
+          1560,
+          1561,
+          1562,
+          1569,
+          1570,
+          1571,
+          1572,
+          1573,
+          1574,
+          1575,
+          1576,
+          1577,
+          1578,
+          1579,
+          1580,
+          1581,
+          1582,
+          1583,
+          1584,
+          1585,
+          1586,
+          1587,
+          1588,
+          1589,
+          1590,
+          1591,
+          1592,
+          1593,
+          1602,
+          1603,
+          1604,
+          1608,
+          1609,
+          1613,
+          1614,
+          1615,
+          1616,
+          1621,
+          1623
+        ],
+        "two_layer_asset": true,
+        "passed_layer_isolation": true,
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "per-stamp layer isolation",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "contact_shell_touch": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.08549999999999999,
+        "declared_max_displacement": 0.08549999999999999,
+        "strength_envelope": 0.8099999999999999,
+        "moved_vertex_count": 76,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 76,
+        "reference_count": 76,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "lower_layer_vertices_moved": [],
+        "two_layer_asset": true,
+        "passed_layer_isolation": true,
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "per-stamp layer isolation",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "contact_same_face_detour": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.08732522677125165,
+        "declared_max_displacement": 0.08732522677125165,
+        "strength_envelope": 0.8099999999999999,
+        "moved_vertex_count": 75,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 75,
+        "reference_count": 75,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "lower_layer_vertices_moved": [],
+        "two_layer_asset": true,
+        "passed_layer_isolation": true,
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "per-stamp layer isolation",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "crease_incise_line": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.07698549861618742,
+        "declared_max_displacement": 0.07698549861618742,
+        "strength_envelope": 0.88,
+        "moved_vertex_count": 59,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 59,
+        "reference_count": 59,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "engulfing euclidean ball + kernel back-face predicate",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "crease_raise_ridge": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.12014620567538203,
+        "declared_max_displacement": 0.12014620567538203,
+        "strength_envelope": 1.1,
+        "moved_vertex_count": 58,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 58,
+        "reference_count": 58,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "engulfing euclidean ball + kernel back-face predicate",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "crease_edge_dress": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.009715140349482867,
+        "declared_max_displacement": 0.009715140349482867,
+        "strength_envelope": 5.5,
+        "moved_vertex_count": 39,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 39,
+        "reference_count": 39,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "engulfing euclidean ball + kernel back-face predicate",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "sphere_pullpush_track": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.26262599074943116,
+        "declared_max_displacement": 0.26262599074943116,
+        "strength_envelope": 1.7999999999999998,
+        "moved_vertex_count": 93,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 93,
+        "reference_count": 93,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "engulfing euclidean ball + kernel back-face predicate",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "sphere_smooth_track": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.0033880742922584605,
+        "declared_max_displacement": 0.0033880742922584605,
+        "strength_envelope": 1.7999999999999998,
+        "moved_vertex_count": 95,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 95,
+        "reference_count": 95,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "engulfing euclidean ball + kernel back-face predicate",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "topo_geodesic_domain": {
+      "replay_consistency": {
+        "replay_max_abs_error": 0.0,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      "displacement_bounds": {
+        "observed_max_displacement": 0.13823744258625495,
+        "declared_max_displacement": 0.13823744258625495,
+        "strength_envelope": 1.3499999999999999,
+        "moved_vertex_count": 65,
+        "within_envelope": true,
+        "matches_declared": true,
+        "passed": true
+      },
+      "no_face_stringing": {
+        "moved_set_matches_reference": true,
+        "moved_count": 65,
+        "reference_count": 65,
+        "unexpected_vertices": [],
+        "missing_vertices": [],
+        "passed": true
+      },
+      "backface_protection": {
+        "forbidden_vertices_touched": [],
+        "mode": "engulfing euclidean ball + kernel back-face predicate",
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "scan_unclaimed": {
+      "all_passed": false,
+      "withheld": "unclaimed"
+    }
+  },
+  "withheld_assets": [
+    "scan_unclaimed"
+  ],
+  "pending_assets": [],
+  "failed_assets": [],
+  "released_asset_count": 9,
+  "pack_passed": true
+}

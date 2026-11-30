@@ -18,6 +18,8 @@ class Strike:
     pressure: float = 1.0
     affected_vertices: list[int] = field(default_factory=list)
     displacement_norm: float = 0.0  # total |delta| applied, for verification
+    t: float = 0.0                  # sampling time along the stroke [s]
+    radius: float | None = None     # declared world radius at this stamp
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -27,7 +29,10 @@ class Strike:
         return cls(origin=list(d["origin"]), direction=list(d["direction"]),
                    pressure=float(d.get("pressure", 1.0)),
                    affected_vertices=list(d.get("affected_vertices", [])),
-                   displacement_norm=float(d.get("displacement_norm", 0.0)))
+                   displacement_norm=float(d.get("displacement_norm", 0.0)),
+                   t=float(d.get("t", 0.0)),
+                   radius=(None if d.get("radius") is None
+                           else float(d["radius"])))
 
 
 @dataclass

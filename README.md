@@ -30,6 +30,23 @@ python -m sculpt.cli sculpt mesh.ply --strokes out/ear-strokes.json --mesh-out c
 python -m sculpt.cli replay mesh.ply --strokes out/ear-strokes.json --verify
 ```
 
+## 图形入口（雕刻编辑画布）
+
+塑形笔刷的主入口是图形画布，命令行仅用于无头构建与校验：
+
+| 图形控件 | 真实行为 |
+| --- | --- |
+| 左键拖动 | 沿真实表面雕刻，每次印记由内核移动实际顶点 |
+| Radius 滑杆 | 直接写入内核 `BrushParams.radius`（世界单位），拖动即改作用半径 |
+| Strength 滑杆 | 直接写入 `BrushParams.strength`（单印记最大位移） |
+| Orange 复选框 | 叠加每个顶点的真实位移标量场（变形前后顶点之差） |
+| **Load pack 按钮** | 载入 `assets/stroke_pack` 中的素材：换上素材网格，用真实内核重放其笔划 JSON，预览区显示的是重放产生的顶点位移与表面，不是预制数据 |
+| Replay / Save 按钮 | 校验重放、保存真实网格与笔划 |
+
+Load pack 调用的是 `SculptCanvas.action_load_pack` → `SculptKernel.replay`，
+未认领的扫描素材会被门禁拒绝并在状态栏报错。无显示环境下该动作的无渲染逻辑由
+`tests/test_gui.py` 覆盖。
+
 ## 画布操作
 
 | 操作 | 行为 |
@@ -92,7 +109,65 @@ python -m sculpt.cli replay mesh.ply --strokes out/ear-strokes.json --verify
 
 - `*.ply`（也支持 stl/obj/glb）：真实位移后的网格，不是顶点涂色，也不替换
   预制模型；
-- `*-strokes.json`：完整笔划，可在任意同拓扑网格上重放。
+- `*-strokes.json`：完整笔划，可在任意同拓扑网格上重放。每个印记额外保存
+  采样时刻 `t` 与当时的世界半径 `radius`（旧版没有这两个字段时按缺省读取）。
+
+## 可重放笔划素材包（assets/stroke_pack）
+
+随仓库提供一个**真实存在、可被初版内核直接加载**的笔划素材包，覆盖刻线
+（incise）、隆起（raise）、边缘修整（edge_dress）三类造型用途：
+
+```bash
+# 从程序化基础曲面重新生成全部素材（基础曲面与轨迹均自行生成）
+python -m sculpt.cli pack build  --outdir assets/stroke_pack
+# 校验作用区位移、重放一致性、串面与背面保护
+python -m sculpt.cli pack verify --pack assets/stroke_pack
+# 仅扫描点版本：制作者认领连接后才发布判据
+python -m sculpt.cli pack claim  --pack assets/stroke_pack --pairs 0,12 12,47 --operator maker@studio
+python -m sculpt.cli pack list   --pack assets/stroke_pack
+```
+
+每个素材目录包含：源网格 PLY、内核可直接加载的 `-strokes.json`、变形前后
+顶点集（`*-base/sculpted-vertices.npy`）、参考顶点集合与两种点标
+（`*-reference-sets.json`）、效果图 `*.png`；清单 `manifest.json` 保存每个素材的
+来源（构建器、参数、是否保留拓扑）与构建期执行证据，`validation-report.json`
+是独立重跑校验得到的证据，`hinge-perturbation.json` 是小幅移动铰链后的重放对照。
+
+### 双层雕刻练习件与两种点标方案的选定
+
+`hinge_practice_piece` 在同一外廓内做两对挨得极近的薄片：
+
+- **铰链对（hinged）**：上下两层在 x=0 端用共享三角端盖真正焊接，是一个连通
+  分量；测地笔划沿表面绕经铰链从上层走到下层，两层都被合法塑形；
+- **接触对（contact）**：两个独立封闭薄壳，间距极小但**从未焊接**，是两个连通
+  分量；上层笔划在测地/欧氏两种邻域下都不可能触及下层。
+
+素材构建时对同一命中点序列同时生成两套真值并写入清单的
+`labeling_policy`：
+
+1. **测地邻域真值（geodesic，选定方案）**：在边图上按测地距离生成参考笔域，
+   能表达经铰链连通的路径，与内核选择流水线同构；
+2. **薄壳两层独立点标（shell）**：上下层各自在直线球内独立打标、层间无图。
+   它在单层件上与测地真值一致，但无法表达焊接铰链路径，且吞噬半径下会把
+   未连通的下层标为“球内点”——因此只作为对照，发布判据采用测地真值。
+
+### 扫描点源的认领门禁
+
+`topology_preserved_source` 保留完整面片，直接按测地距离发布参考笔域；
+`scan_points_source` 只有带噪声的点、没有面片与边图，其素材以
+`release_status="unclaimed"` 写入，**所有发布判据暂缺**，加载判据会抛
+`PermissionError`；只有操作者通过 `pack claim`（或 `claim_scan_connections`）
+认领连接表后才转为 `released`。
+
+### 校验与“不允许伪报”
+
+`sculpt/validate.py` 的每项检查都在真实几何上重新执行内核，而不是读取构建期
+写下的数字：`replay_consistency`（全新拓扑上重放 JSON，逐顶点比对，容差 1e-9）、
+`displacement_bounds`（作用区位移不得超出强度包络且与申报值一致）、
+`no_face_stringing`（实际移动集合必须等于参考集合，禁止串到未连通面/背面）、
+`backface_protection`（把邻域换成吞噬整个网格的欧氏球后，背面顶点仍不得进入
+印记的受影响集合；铰链件改为逐印记的上下层隔离审核）。任一不过即抛错，素材
+无法自我宣称成功。
 
 ## 测试
 
@@ -100,12 +175,15 @@ python -m sculpt.cli replay mesh.ply --strokes out/ear-strokes.json --verify
 python -m pytest tests/ -q
 ```
 
-`tests/test_sculpt.py` 覆盖内核全部关键不变量（21 项）：薄耳片背面隔离、
+`tests/test_sculpt.py` 覆盖内核全部关键不变量：薄耳片背面隔离、
 窄缝测地/欧氏差异、断开部件隔离、世界半径与密度无关性、推拉/平滑语义、
 撤销重做、确定性、重放校验、网格持久化与未触及区域保持不变。
 `tests/test_gui.py` 覆盖画布的无显示逻辑（环几何、法线对齐、参数校验与
-错误回传、保存/重放动作）；依赖 OpenGL 上下文的渲染测试在无显示/EGL/
-OSMesa 的环境中自动跳过。
+错误回传、保存/重放动作、素材包真实加载与认领门禁）；依赖 OpenGL 上下文的
+渲染测试在无显示/EGL/OSMesa 的环境中自动跳过。
+`tests/test_stroke_pack.py` 覆盖素材包：铰链/接触拓扑、测地与壳层点标对照、
+变压轨迹的压力/半径/采样时刻、扫描认领门禁、位移包络、重放一致性、串面与
+背面保护、铰链扰动重放及效果图产物。
 
 ## 代码结构
 
@@ -114,8 +192,13 @@ sculpt/
   mesh.py         网格数据：邻接、连通分量、面积加权法线、射线求交、IO
   brush.py        笔刷声明：世界半径、强度、压力、衰减、邻域、背面阈值
   kernel.py       塑形内核：选择流水线、两种笔刷、撤销重做、确定性重放
-  stroke.py       笔划/印记记录与 JSON 序列化
-  test_meshes.py  薄壳耳片、窄缝、密度变体、断开部件等程序化测试网格
-  gui.py          PyVista/VTK 雕刻画布（由内核参数驱动控件）
-  cli.py          无头演示与笔划应用/校验
+  stroke.py       笔划/印记记录与 JSON 序列化（含采样时刻与半径）
+  test_meshes.py  薄壳耳片、窄缝、铰链/接触双层件、尖角曲面、扫描点源等
+  strokepack.py   测地轨迹、两种点标对照、素材构建/加载/认领门禁
+  validate.py     位移范围、重放一致性、串面与背面保护的执行证据
+  build_pack.py   程序化基础曲面 + 变压轨迹 -> 完整素材包重建脚本
+  render.py       matplotlib(Agg) 离屏效果图，无需 OpenGL
+  gui.py          PyVista/VTK 雕刻画布（含 Load pack 图形入口）
+  cli.py          无头演示、笔划应用/校验、素材包 build/verify/claim/list
+assets/stroke_pack/  随仓库交付的可重放笔划素材包与校验证据
 ```

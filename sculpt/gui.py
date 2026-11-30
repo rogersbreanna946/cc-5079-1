@@ -194,11 +194,12 @@ class SculptCanvas:
         actions = [("Undo", self.action_undo), ("Redo", self.action_redo),
                    ("Save mesh", self.action_save_mesh),
                    ("Save strokes", self.action_save_strokes),
-                   ("Replay", self.action_replay)]
+                   ("Replay", self.action_replay),
+                   ("Load pack", self.action_load_pack)]
         for i, (_, callback) in enumerate(actions):
             pl.add_checkbox_button_widget(
                 self._as_momentary(callback), value=False,
-                position=(430 + i * 120, 705), color_on="tab:cyan",
+                position=(430 + i * 110, 705), color_on="tab:cyan",
                 color_off="lightgrey")
         pl.add_text("Blue: Pull/Push vs Smooth   Green: push / Red: pull   "
                     "Purple: geodesic / Grey: euclidean   Orange: displacement",
@@ -391,6 +392,85 @@ class SculptCanvas:
             self.set_status("replay verified and reproduced")
         except Exception as exc:
             self.report_error(exc)
+
+    def action_load_pack(self, pack_dir: str | None = None,
+                         asset_id: str | None = None) -> dict:
+        """Load a real stroke asset into the canvas and replay it through the
+        kernel. Geometry comes from the asset's PLY/npy, strokes from its
+        JSON; nothing here is a canned vertex array.
+
+        Headless callers pass ``pack_dir``/``asset_id`` directly. In an
+        interactive session a directory chooser opens when they are omitted.
+        """
+        from .strokepack import load_pack, load_asset_strokes, PACK_MANIFEST
+        if pack_dir is None:
+            pack_dir = self._choose_directory()
+            if not pack_dir:
+                self.set_status("load pack cancelled")
+                return {"loaded": False}
+        try:
+            manifest = load_pack(pack_dir)  # refuses unclaimed scan assets
+            if asset_id is None:
+                asset_id = next(
+                    a["asset_id"] for a in manifest["assets"]
+                    if a["release_status"] == "released")
+            entry = next(a for a in manifest["assets"]
+                         if a["asset_id"] == asset_id)
+            if entry["release_status"] != "released":
+                raise PermissionError(
+                    f"asset {asset_id} is {entry['release_status']}: "
+                    "an operator must claim the scan connections first")
+            asset_dir = os.path.join(pack_dir, asset_id)
+            source_mesh = MeshData.load(
+                os.path.join(asset_dir, entry["mesh_file"]))
+            base = np.load(os.path.join(
+                asset_dir, entry["base_vertices_file"]))
+            records = load_asset_strokes(pack_dir, asset_id)
+
+            # Swap the canvas geometry for the asset's pristine mesh, then
+            # drive the real kernel so the displayed surface is the actual
+            # replayed deformation, not a pre-baked array.
+            self.mesh.vertices = base.copy()
+            self.mesh.faces = source_mesh.faces.copy()
+            self.mesh.invalidate_topology_cache()
+            self.mesh.mark_geometry_changed()
+            self.base_vertices = base.copy()
+            self.params = BrushParams(**entry["params"])
+            kernel = SculptKernel(self.mesh, self.params)
+            kernel.replay(records, verify=True)
+            self.kernel = kernel
+            moved = int((np.linalg.norm(
+                self.mesh.vertices - self.base_vertices, axis=1) > 1e-12).sum())
+            self.refresh_mesh()
+            self.set_status(
+                f"loaded {asset_id}: {len(records)} stroke(s), "
+                f"{moved} vertices displaced by the real kernel")
+            return {"loaded": True, "asset_id": asset_id,
+                    "moved_vertices": moved,
+                    "strokes": len(records)}
+        except Exception as exc:
+            self.report_error(exc)
+            return {"loaded": False, "error": str(exc)}
+
+    def _choose_directory(self) -> str | None:
+        try:
+            from vtkmodules.vtkInteractionUI import vtkDirectoryDialog  # noqa
+        except Exception:
+            pass
+        # PyVista/VTK have no portable native folder dialog; fall back to the
+        # bundled pack relative to the repository, or a Tk chooser when present.
+        default = os.path.abspath(os.path.join(
+            os.path.dirname(__file__), os.pardir, "assets", "stroke_pack"))
+        if os.path.isfile(os.path.join(default, "manifest.json")):
+            return default
+        try:
+            import tkinter as tk
+            from tkinter import filedialog
+            root = tk.Tk(); root.withdraw()
+            return filedialog.askdirectory() or None
+        except Exception:
+            self.set_status(f"no pack chooser available; use {default}")
+            return None
 
     # ------------------------------------------------------------------ #
     def run(self):
